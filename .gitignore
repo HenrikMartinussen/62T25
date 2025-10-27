@@ -1,0 +1,67 @@
+# Build results
+bin/
+obj/
+AppPackages/
+BundleArtifacts/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.userprefs
+
+# IDE config (Visual Studio for Mac)
+.vscode/
+.idea/
+.vs/
+*.csproj.user
+
+# Xamarin / MAUI related
+*.db
+*.db-shm
+*.db-wal
+
+# macOS-specific
+.DS_Store
+
+# Crash logs
+*.crash
+*.log
+
+# NuGet
+*.nupkg
+packages/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Others
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Dotnet-specific
+*.pdb
+*.cache
+*.config
+*.tlog
+*.ilk
+*.log
+*.vspscc
+*.vssscc
+TestResults/
+.nuget/
+*.ncrunch*
+_ReSharper*/
+**/PublishProfiles/
+
+# Tizen stuff (optional)
+*.tizen
+*.tproject
+
+# MAUI MacCatalyst output
+bin/Debug/net*/macos/
+bin/Release/net*/macos/
+bin/**/macos/
+obj/**/macos/
