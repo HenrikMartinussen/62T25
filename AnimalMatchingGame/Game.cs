@@ -14,6 +14,10 @@ public class Game
     public Game(AnimalMatchingGamePresenter presenter)
     {
         _presenter = presenter;
+        for (int i = 0; i < NumberOfEmojiPairs * 2; i++)
+        {
+            _gameCells.Add(new GameCell(" ", i));
+        }
     }
 
 
@@ -22,59 +26,105 @@ public class Game
         _tenthsOfASecondElapsed = 0;
         _matchesFound = 0;
         _gameCells = new List<GameCell>();
+
         var animalEmoji = BuildShuffledEmojiList();
+        
         int index = 0;
         foreach (var emoji in animalEmoji)
         {
-            _gameCells.Add(new GameCell(emoji, index++));
+            _gameCells[index++].Emoji = emoji;
         }
+        
+        Dispatcher.StartTimer(TimeSpan.FromSeconds(.1), TimerTick);
     }
+
+	private bool TimerTick()
+	{
+		if (!this.IsLoaded) return false;
+
+		_tenthsOfASecondElapsed++;
+
+        _presenter.TimerUpdated();
+		
+
+		if (this.IsOver())
+		{
+			_tenthsOfASecondElapsed = 0;
+			return false;
+		}
+
+		return true;
+	}
+
+    public int TenthsOfASecondElapsed => _tenthsOfASecondElapsed;
 
     public void CellClicked(int index)
     {
+        GameCell clickedCell = _gameCells[index];
         if (selectedGameCell == null) // behavior depends on whether this is first or second cell clicked
         {
-            // ToDo: matched cell might be clicked again
             // first cell clicked
-            selectedGameCell = _gameCells[index];
-            selectedGameCell.Selected = true;
+            selectedGameCell = clickedCell;
+            selectedGameCell.Selected = true; 
+            _presenter.CellUpdated(selectedGameCell.Index);
         }
-        else 
+        else // selectedGameCell != null; second cell clicked
         {
-            // second cell clicked
-            if (selectedGameCell.Index == index)
+            if (selectedGameCell.Index == clickedCell.Index) // clicked same cell twice
             {
-                // clicked same cell twice, ignore
-                
                 selectedGameCell.Selected = false;
+                _presenter.CellUpdated(selectedGameCell.Index);
                 selectedGameCell = null;
-                return;
             }
             else
             {
+                // ToDo: set clickedCell as selected temporarily to show user their choice
                 // ToDo: already matched cell might be clicked as number two cell
-                var secondCell = _gameCells[index];
-                if (selectedGameCell.IsMatch(secondCell))
-                {                    
+                if (selectedGameCell.IsMatch(clickedCell))
+                {
                     selectedGameCell.Matched = true;
                     selectedGameCell.Emoji = " ";
-                    secondCell.Matched = true;
-                    secondCell.Emoji = " ";
+                    _presenter.CellUpdated(selectedGameCell.Index);
+                    clickedCell.Matched = true;
+                    clickedCell.Emoji = " ";
+                    _presenter.CellUpdated(clickedCell.Index);
+                    selectedGameCell = null; // reset for next turn
                     _matchesFound++;
+                    if (this.IsOver())
+                    {
+                        _presenter.GameOver();
+                    }
                 }
-                else
+                else // not a match; clean up selections
                 {
                     selectedGameCell.Selected = false;
-                    secondCell.Selected = false;
+                    _presenter.CellUpdated(selectedGameCell.Index);
+                    clickedCell.Selected = false;
+                    _presenter.CellUpdated(clickedCell.Index);
                     selectedGameCell = null; // reset for next turn
                 }
             }
         }
     }
 
-    public List<string> FetchGetGameBoardAsListOfString()
+    public List<string> FetchGameBoardAsListOfString()
     {
         return _gameCells.Select(c => c.Emoji).ToList();
+    }
+
+    public bool IsCellSelected(int index)
+    {
+        return _gameCells[index].Selected;
+    }
+
+    public bool IsCellMatched(int index)
+    {
+        return _gameCells[index].Matched;
+    }
+
+    public string GetCellEmoji(int index)
+    {
+        return _gameCells[index].Emoji;
     }
 
     public bool IsOver()
