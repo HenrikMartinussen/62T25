@@ -14,11 +14,11 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 	
 	private AnimalMatchingGamePresenter? _presenter = null;
 
-	public MainPage(ILogger<MainPage> log) // log dependency injection
+	public MainPage(ILogger<MainPage> mainPageLog, ILogger<AnimalMatchingGamePresenter> presenterLog) // log dependency injection
 	{
 		InitializeComponent();
-		_log = log;
-		_presenter = new AnimalMatchingGamePresenter(this);
+		_log = mainPageLog;
+		_presenter = new AnimalMatchingGamePresenter(this, presenterLog);
 		_gameOver = false;
 		_tenthsOfASecondElapsed = 0;
 		_log.LogInformation("Hello from MAUI!");
@@ -57,15 +57,18 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 
 	public void HidePlayAgainButton()
 	{
+		_log.LogInformation("Hide Play Again button");
 		PlayAgainButton.IsVisible = false;
 	}
 
 	public void SetupGameBoard(List<String> animalEmoji)
 	{
+		_log.LogInformation("Setting up game board");
 		int index = 0;
 		foreach (var button in AnimalButtons.Children.OfType<Button>())
 		{
 			button.Text = animalEmoji[index++];
+			button.BackgroundColor = Colors.LightBlue;
 		}
 	}
 
@@ -76,6 +79,7 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 
 	public void ShowGameBoard()
 	{
+		_log.LogInformation("Showing game board");
 		AnimalButtons.IsVisible = true;
 	}
 

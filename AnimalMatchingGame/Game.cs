@@ -5,10 +5,11 @@ using AnimalMatchingGame.Extensions;
 public class Game
 {
     private readonly int NumberOfEmojiPairs = 8;
-	private GameCell? _selectedGameCell = null; 
+	private GameCell? _selectedGameCell = null; // tracks game state
 	private int _matchesFound; // tracks game status
 	
     private List<GameCell> _gameCells;
+
     private AnimalMatchingGamePresenter _presenter;
 
     public Game(AnimalMatchingGamePresenter presenter)
@@ -26,17 +27,18 @@ public class Game
     {
         //_tenthsOfASecondElapsed = 0;
         _matchesFound = 0;
-        _gameCells = new List<GameCell>();
+        _selectedGameCell = null;
 
         var animalEmoji = BuildShuffledEmojiList();
         
         int index = 0;
         foreach (var emoji in animalEmoji)
         {
-            _gameCells[index++].Emoji = emoji;
+            GameCell currentCell = _gameCells[index++];
+            currentCell.Emoji = emoji;
+            currentCell.Selected = false;
+            currentCell.Matched = false;
         }
-        
-        
     }
 
 
@@ -68,9 +70,11 @@ public class Game
                 {
                     _selectedGameCell.Matched = true;
                     _selectedGameCell.Emoji = " ";
+                    _selectedGameCell.Selected = false;
                     _presenter.CellUpdated(_selectedGameCell.Index);
                     clickedCell.Matched = true;
                     clickedCell.Emoji = " ";
+                    clickedCell.Selected = false;
                     _presenter.CellUpdated(clickedCell.Index);
                     _selectedGameCell = null; // reset for next turn
                     _matchesFound++;
@@ -104,11 +108,6 @@ public class Game
     public bool IsCellMatched(int index)
     {
         return _gameCells[index].Matched;
-    }
-
-    public string GetCellEmoji(int index)
-    {
-        return _gameCells[index].Emoji;
     }
 
     public bool IsOver()
