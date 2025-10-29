@@ -5,15 +5,16 @@ using AnimalMatchingGame.Extensions;
 public class Game
 {
     private readonly int NumberOfEmojiPairs = 8;
-	private GameCell selectedGameCell = null; 
+	private GameCell? _selectedGameCell = null; 
 	private int _matchesFound; // tracks game status
-	private int _tenthsOfASecondElapsed;
+	
     private List<GameCell> _gameCells;
     private AnimalMatchingGamePresenter _presenter;
 
     public Game(AnimalMatchingGamePresenter presenter)
     {
         _presenter = presenter;
+        _gameCells = new List<GameCell>();
         for (int i = 0; i < NumberOfEmojiPairs * 2; i++)
         {
             _gameCells.Add(new GameCell(" ", i));
@@ -23,7 +24,7 @@ public class Game
 
     public void ResetGame()
     {
-        _tenthsOfASecondElapsed = 0;
+        //_tenthsOfASecondElapsed = 0;
         _matchesFound = 0;
         _gameCells = new List<GameCell>();
 
@@ -35,60 +36,43 @@ public class Game
             _gameCells[index++].Emoji = emoji;
         }
         
-        Dispatcher.StartTimer(TimeSpan.FromSeconds(.1), TimerTick);
+        
     }
 
-	private bool TimerTick()
-	{
-		if (!this.IsLoaded) return false;
 
-		_tenthsOfASecondElapsed++;
-
-        _presenter.TimerUpdated();
-		
-
-		if (this.IsOver())
-		{
-			_tenthsOfASecondElapsed = 0;
-			return false;
-		}
-
-		return true;
-	}
-
-    public int TenthsOfASecondElapsed => _tenthsOfASecondElapsed;
+    //public int TenthsOfASecondElapsed => _tenthsOfASecondElapsed;
 
     public void CellClicked(int index)
     {
         GameCell clickedCell = _gameCells[index];
-        if (selectedGameCell == null) // behavior depends on whether this is first or second cell clicked
+        if (_selectedGameCell == null) // behavior depends on whether this is first or second cell clicked
         {
             // first cell clicked
-            selectedGameCell = clickedCell;
-            selectedGameCell.Selected = true; 
-            _presenter.CellUpdated(selectedGameCell.Index);
+            _selectedGameCell = clickedCell;
+            _selectedGameCell.Selected = true;
+            _presenter.CellUpdated(_selectedGameCell.Index);
         }
-        else // selectedGameCell != null; second cell clicked
+        else // _selectedGameCell != null; second cell clicked
         {
-            if (selectedGameCell.Index == clickedCell.Index) // clicked same cell twice
+            if (_selectedGameCell.Index == clickedCell.Index) // clicked same cell twice
             {
-                selectedGameCell.Selected = false;
-                _presenter.CellUpdated(selectedGameCell.Index);
-                selectedGameCell = null;
+                _selectedGameCell.Selected = false;
+                _presenter.CellUpdated(_selectedGameCell.Index);
+                _selectedGameCell = null;
             }
             else
             {
                 // ToDo: set clickedCell as selected temporarily to show user their choice
                 // ToDo: already matched cell might be clicked as number two cell
-                if (selectedGameCell.IsMatch(clickedCell))
+                if (_selectedGameCell.IsMatch(clickedCell))
                 {
-                    selectedGameCell.Matched = true;
-                    selectedGameCell.Emoji = " ";
-                    _presenter.CellUpdated(selectedGameCell.Index);
+                    _selectedGameCell.Matched = true;
+                    _selectedGameCell.Emoji = " ";
+                    _presenter.CellUpdated(_selectedGameCell.Index);
                     clickedCell.Matched = true;
                     clickedCell.Emoji = " ";
                     _presenter.CellUpdated(clickedCell.Index);
-                    selectedGameCell = null; // reset for next turn
+                    _selectedGameCell = null; // reset for next turn
                     _matchesFound++;
                     if (this.IsOver())
                     {
@@ -97,11 +81,11 @@ public class Game
                 }
                 else // not a match; clean up selections
                 {
-                    selectedGameCell.Selected = false;
-                    _presenter.CellUpdated(selectedGameCell.Index);
+                    _selectedGameCell.Selected = false;
+                    _presenter.CellUpdated(_selectedGameCell.Index);
                     clickedCell.Selected = false;
                     _presenter.CellUpdated(clickedCell.Index);
-                    selectedGameCell = null; // reset for next turn
+                    _selectedGameCell = null; // reset for next turn
                 }
             }
         }

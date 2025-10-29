@@ -21,12 +21,12 @@ public class AnimalMatchingGamePresenter
         _ui.ShowGameBoard();
     }
 
-    public void TimerUpdated()
+    /* public void TimerUpdated()
     {
         int tenths = _game.TenthsOfASecondElapsed;
         string timeText = "Time elapsed: " + (tenths / 10F).ToString("0.0s");
         _ui.UpdateTimeElapsedText(timeText);
-    }
+    } */
 
     public void CellClicked(int index)
     {

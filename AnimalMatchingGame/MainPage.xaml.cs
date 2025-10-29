@@ -8,6 +8,9 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 {
 
 	private readonly ILogger<MainPage> _log;
+
+	private int _tenthsOfASecondElapsed;
+	private bool _gameOver = false;
 	
 	private AnimalMatchingGamePresenter? _presenter = null;
 
@@ -16,13 +19,36 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 		InitializeComponent();
 		_log = log;
 		_presenter = new AnimalMatchingGamePresenter(this);
+		_gameOver = false;
+		_tenthsOfASecondElapsed = 0;
 		_log.LogInformation("Hello from MAUI!");
 	}
 
 	private void PlayAgainButton_Clicked(object sender, EventArgs e)
 	{
+		_log.LogInformation("Play Again button clicked");
+		this._gameOver = false;
 		_presenter?.StartNewGameClicked();
+		// Dispatcher.StartTimer(TimeSpan.FromSeconds(.1), TimerTick);
 	}	
+
+
+	private bool TimerTick()
+	{
+		if (!this.IsLoaded) return false;
+
+		_tenthsOfASecondElapsed++;
+		string timeText = "Time elapsed: " + (_tenthsOfASecondElapsed / 10F).ToString("0.0s");
+		UpdateTimeElapsedText(timeText);
+
+		if (this._gameOver)
+		{
+			_tenthsOfASecondElapsed = 0;
+			return false;
+		}
+
+		return true;
+	}
 
 	public void ShowPlayAgainButton()
 	{
@@ -78,18 +104,16 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 			int index = int.Parse(buttonClicked.AutomationId);
 			_presenter?.CellClicked(index);
 		}
-		
-		if (_matchesFound == NumberOfEmojiPairs)
-		{
-			_matchesFound = 0;
-			HideGameBoard();
-			ShowPlayAgainButton();
-		}
 	}
 
 	public void UpdateTimeElapsedText(string text)
 	{
 		TimeElapsed.Text = text;
+	}
+
+	public void GameOver() 
+	{
+		this._gameOver = true;
 	}
 	
 }
