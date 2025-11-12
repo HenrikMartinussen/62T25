@@ -9,10 +9,12 @@ public class AnimalMatchingGamePresenter
 
     private readonly ILogger<AnimalMatchingGamePresenter> _log;
 
-    public AnimalMatchingGamePresenter(IAnimalMatchingGameUserInterface ui, ILogger<AnimalMatchingGamePresenter> log)
+    public AnimalMatchingGamePresenter(IAnimalMatchingGameUserInterface ui, 
+                                       ILogger<AnimalMatchingGamePresenter> log,
+                                       ILogger<Game> gameLog)
     {
         _ui = ui;
-        _game = new Game(this);
+        _game = new Game(this, gameLog);
         _log = log;
         _log.LogInformation("AnimalMatchingGamePresenter initialized");
     }
@@ -21,19 +23,11 @@ public class AnimalMatchingGamePresenter
     {
         _log.LogInformation("Start New Game clicked");
         _ui.HidePlayAgainButton();
-        //_ui.UpdateTimeElapsedText("Time elapsed: 0.0s");
         _game.ResetGame();
         _log.LogInformation("Game reset");
         _ui.SetupGameBoard(_game.FetchGameBoardAsListOfString());
         _ui.ShowGameBoard();
     }
-
-    /* public void TimerUpdated()
-    {
-        int tenths = _game.TenthsOfASecondElapsed;
-        string timeText = "Time elapsed: " + (tenths / 10F).ToString("0.0s");
-        _ui.UpdateTimeElapsedText(timeText);
-    } */
 
     public void CellClicked(int index)
     {

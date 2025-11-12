@@ -14,11 +14,13 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 	
 	private AnimalMatchingGamePresenter? _presenter = null;
 
-	public MainPage(ILogger<MainPage> mainPageLog, ILogger<AnimalMatchingGamePresenter> presenterLog) // log dependency injection
+	public MainPage(ILogger<MainPage> mainPageLog, 
+	                ILogger<AnimalMatchingGamePresenter> presenterLog,
+					ILogger<Game> gameLog) // log dependency injection
 	{
 		InitializeComponent();
 		_log = mainPageLog;
-		_presenter = new AnimalMatchingGamePresenter(this, presenterLog);
+		_presenter = new AnimalMatchingGamePresenter(this, presenterLog, gameLog);
 		_gameOver = false;
 		_tenthsOfASecondElapsed = 0;
 		_log.LogInformation("Hello from MAUI!");
@@ -29,7 +31,7 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 		_log.LogInformation("Play Again button clicked");
 		this._gameOver = false;
 		_presenter?.StartNewGameClicked();
-		// Dispatcher.StartTimer(TimeSpan.FromSeconds(.1), TimerTick);
+		Dispatcher.StartTimer(TimeSpan.FromSeconds(.1), TimerTick);
 	}	
 
 
@@ -38,6 +40,7 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 		if (!this.IsLoaded) return false;
 
 		_tenthsOfASecondElapsed++;
+
 		string timeText = "Time elapsed: " + (_tenthsOfASecondElapsed / 10F).ToString("0.0s");
 		UpdateTimeElapsedText(timeText);
 

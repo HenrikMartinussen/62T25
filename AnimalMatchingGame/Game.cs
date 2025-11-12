@@ -1,5 +1,6 @@
 namespace AnimalMatchingGame;
 
+using Microsoft.Extensions.Logging;
 using AnimalMatchingGame.Extensions;
 
 public class Game
@@ -12,7 +13,7 @@ public class Game
 
     private AnimalMatchingGamePresenter _presenter;
 
-    public Game(AnimalMatchingGamePresenter presenter)
+    public Game(AnimalMatchingGamePresenter presenter, ILogger<Game> log)
     {
         _presenter = presenter;
         _gameCells = new List<GameCell>();
@@ -25,7 +26,6 @@ public class Game
 
     public void ResetGame()
     {
-        //_tenthsOfASecondElapsed = 0;
         _matchesFound = 0;
         _selectedGameCell = null;
 
@@ -41,20 +41,22 @@ public class Game
         }
     }
 
-
-    //public int TenthsOfASecondElapsed => _tenthsOfASecondElapsed;
-
     public void CellClicked(int index)
     {
         GameCell clickedCell = _gameCells[index];
+        if (clickedCell.Matched)
+        {
+            // already matched cell clicked; ignore
+            return;
+        }
         if (_selectedGameCell == null) // behavior depends on whether this is first or second cell clicked
         {
-            // first cell clicked
+            // first cell of a potential pair clicked
             _selectedGameCell = clickedCell;
             _selectedGameCell.Selected = true;
             _presenter.CellUpdated(_selectedGameCell.Index);
         }
-        else // _selectedGameCell != null; second cell clicked
+        else // _selectedGameCell != null; second cell clicked (possibly the same as first)
         {
             if (_selectedGameCell.Index == clickedCell.Index) // clicked same cell twice
             {
@@ -62,10 +64,9 @@ public class Game
                 _presenter.CellUpdated(_selectedGameCell.Index);
                 _selectedGameCell = null;
             }
-            else
+            else // second cell clicked is different from first
             {
                 // ToDo: set clickedCell as selected temporarily to show user their choice
-                // ToDo: already matched cell might be clicked as number two cell
                 if (_selectedGameCell.IsMatch(clickedCell))
                 {
                     _selectedGameCell.Matched = true;
