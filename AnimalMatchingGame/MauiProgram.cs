@@ -28,6 +28,9 @@ public static class MauiProgram
         // Tell DI how to construct MainPage (it already knows ILogger<MainPage>)
         builder.Services.AddTransient<MainPage>();
 
+        // When someone asks for IMatchingGame, create a Game
+        builder.Services.AddTransient<IMatchingGame, Game>();
+
 		return builder.Build();
 	}
 }

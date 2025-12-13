@@ -7,10 +7,11 @@ public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePre
     private IAnimalMatchingGameUserInterface _ui;
     private IMatchingGame _matchingGame;
 
-    public AnimalMatchingGamePresenter()
+    public AnimalMatchingGamePresenter(IMatchingGame matchingGame)
     {
         
-        _matchingGame = new Game(this);
+        _matchingGame = matchingGame;
+        _matchingGame.AttachObserver(this); // in order to avoid circular dependency, attach observer after construction
     }
 
     public void AttachView(IAnimalMatchingGameUserInterface view)

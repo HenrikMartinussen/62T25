@@ -2,6 +2,7 @@ namespace AnimalMatchingGame;
 
 public interface IMatchingGame
 {
+    void AttachObserver(IGameObserver observer);
     void ResetGame();
     void CellClicked(int index);
 

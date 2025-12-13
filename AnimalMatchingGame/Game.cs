@@ -13,14 +13,19 @@ public class Game : IMatchingGame
 
     private IGameObserver _gameObserver;
 
-    public Game(IGameObserver gameObserver)
+    public Game()
     {
-        _gameObserver = gameObserver;
+        
         _gameCells = new List<GameCell>();
         for (int i = 0; i < NumberOfEmojiPairs * 2; i++)
         {
             _gameCells.Add(new GameCell(" ", i));
         }
+    }
+
+    public void AttachObserver(IGameObserver observer)
+    {
+        _gameObserver = observer;
     }
 
     public void ResetGame()
