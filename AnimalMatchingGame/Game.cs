@@ -3,7 +3,7 @@ namespace AnimalMatchingGame;
 using Microsoft.Extensions.Logging;
 using AnimalMatchingGame.Extensions;
 
-public class Game
+public class Game : IMatchingGame
 {
     private readonly int NumberOfEmojiPairs = 8;
 	private GameCell? _selectedGameCell = null; // tracks game state
@@ -11,11 +11,11 @@ public class Game
 	
     private List<GameCell> _gameCells;
 
-    private AnimalMatchingGamePresenter _presenter;
+    private IGameObserver _gameObserver;
 
-    public Game(AnimalMatchingGamePresenter presenter, ILogger<Game> log)
+    public Game(IGameObserver gameObserver, ILogger<Game> log)
     {
-        _presenter = presenter;
+        _gameObserver = gameObserver;
         _gameCells = new List<GameCell>();
         for (int i = 0; i < NumberOfEmojiPairs * 2; i++)
         {
@@ -54,14 +54,14 @@ public class Game
             // first cell of a potential pair clicked
             _selectedGameCell = clickedCell;
             _selectedGameCell.Selected = true;
-            _presenter.CellUpdated(_selectedGameCell.Index);
+            _gameObserver.CellUpdated(_selectedGameCell.Index);
         }
         else // _selectedGameCell != null; second cell clicked (possibly the same as first)
         {
             if (_selectedGameCell.Index == clickedCell.Index) // clicked same cell twice
             {
                 _selectedGameCell.Selected = false;
-                _presenter.CellUpdated(_selectedGameCell.Index);
+                _gameObserver.CellUpdated(_selectedGameCell.Index);
                 _selectedGameCell = null;
             }
             else // second cell clicked is different from first
@@ -72,24 +72,24 @@ public class Game
                     _selectedGameCell.Matched = true;
                     _selectedGameCell.Emoji = " ";
                     _selectedGameCell.Selected = false;
-                    _presenter.CellUpdated(_selectedGameCell.Index);
+                    _gameObserver.CellUpdated(_selectedGameCell.Index);
                     clickedCell.Matched = true;
                     clickedCell.Emoji = " ";
                     clickedCell.Selected = false;
-                    _presenter.CellUpdated(clickedCell.Index);
+                    _gameObserver.CellUpdated(clickedCell.Index);
                     _selectedGameCell = null; // reset for next turn
                     _matchesFound++;
                     if (this.IsOver())
                     {
-                        _presenter.GameOver();
+                        _gameObserver.GameOver();
                     }
                 }
                 else // not a match; clean up selections
                 {
                     _selectedGameCell.Selected = false;
-                    _presenter.CellUpdated(_selectedGameCell.Index);
+                    _gameObserver.CellUpdated(_selectedGameCell.Index);
                     clickedCell.Selected = false;
-                    _presenter.CellUpdated(clickedCell.Index);
+                    _gameObserver.CellUpdated(clickedCell.Index);
                     _selectedGameCell = null; // reset for next turn
                 }
             }
@@ -111,7 +111,7 @@ public class Game
         return _gameCells[index].Matched;
     }
 
-    public bool IsOver()
+    private bool IsOver()
     {
         return _matchesFound == NumberOfEmojiPairs;
     }

@@ -2,10 +2,10 @@ using Microsoft.Extensions.Logging;
 
 namespace AnimalMatchingGame;
 
-public class AnimalMatchingGamePresenter
+public class AnimalMatchingGamePresenter : IGameObserver
 {
     private IAnimalMatchingGameUserInterface _ui;
-    private Game _game;
+    private IMatchingGame _matchingGame;
 
     private readonly ILogger<AnimalMatchingGamePresenter> _log;
 
@@ -14,7 +14,7 @@ public class AnimalMatchingGamePresenter
                                        ILogger<Game> gameLog)
     {
         _ui = ui;
-        _game = new Game(this, gameLog);
+        _matchingGame = new Game(this, gameLog);
         _log = log;
         _log.LogInformation("AnimalMatchingGamePresenter initialized");
     }
@@ -23,20 +23,20 @@ public class AnimalMatchingGamePresenter
     {
         _log.LogInformation("Start New Game clicked");
         _ui.HidePlayAgainButton();
-        _game.ResetGame();
+        _matchingGame.ResetGame();
         _log.LogInformation("Game reset");
-        _ui.SetupGameBoard(_game.FetchGameBoardAsListOfString());
+        _ui.SetupGameBoard(_matchingGame.FetchGameBoardAsListOfString());
         _ui.ShowGameBoard();
     }
 
     public void CellClicked(int index)
     {
-        _game.CellClicked(index);
+        _matchingGame.CellClicked(index);
     }
 
     public void CellUpdated(int index)
     {
-        if (_game.IsCellSelected(index))
+        if (_matchingGame.IsCellSelected(index))
         {
             _ui.SelectCell(index);
         }
@@ -45,7 +45,7 @@ public class AnimalMatchingGamePresenter
             _ui.UnselectCell(index);
         }
         
-        if (_game.IsCellMatched(index))
+        if (_matchingGame.IsCellMatched(index))
         {
             _ui.ClearCell(index);
         }

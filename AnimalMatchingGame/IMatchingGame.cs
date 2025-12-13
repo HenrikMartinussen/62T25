@@ -1,0 +1,12 @@
+namespace AnimalMatchingGame;
+
+public interface IMatchingGame
+{
+    void ResetGame();
+    void CellClicked(int index);
+
+    bool IsCellSelected(int index);
+    bool IsCellMatched(int index);
+
+    List<string> FetchGameBoardAsListOfString();
+}
