@@ -2,7 +2,7 @@ using Microsoft.Extensions.Logging;
 
 namespace AnimalMatchingGame;
 
-public class AnimalMatchingGamePresenter : IGameObserver
+public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePresenter
 {
     private IAnimalMatchingGameUserInterface _ui;
     private IMatchingGame _matchingGame;

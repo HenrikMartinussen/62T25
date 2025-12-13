@@ -12,7 +12,7 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 	private int _tenthsOfASecondElapsed;
 	private bool _gameOver = false;
 	
-	private AnimalMatchingGamePresenter? _presenter = null;
+	private IAnimalMatchingGamePresenter? _presenter = null;
 
 	public MainPage(ILogger<MainPage> mainPageLog, 
 	                ILogger<AnimalMatchingGamePresenter> presenterLog,
