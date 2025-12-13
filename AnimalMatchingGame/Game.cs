@@ -13,7 +13,7 @@ public class Game : IMatchingGame
 
     private IGameObserver _gameObserver;
 
-    public Game(IGameObserver gameObserver, ILogger<Game> log)
+    public Game(IGameObserver gameObserver)
     {
         _gameObserver = gameObserver;
         _gameCells = new List<GameCell>();
@@ -22,7 +22,6 @@ public class Game : IMatchingGame
             _gameCells.Add(new GameCell(" ", i));
         }
     }
-
 
     public void ResetGame()
     {

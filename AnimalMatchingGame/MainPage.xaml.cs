@@ -14,13 +14,14 @@ public partial class MainPage : ContentPage, IAnimalMatchingGameUserInterface
 	
 	private IAnimalMatchingGamePresenter? _presenter = null;
 
-	public MainPage(ILogger<MainPage> mainPageLog, 
-	                ILogger<AnimalMatchingGamePresenter> presenterLog,
-					ILogger<Game> gameLog) // log dependency injection
+	public MainPage(IAnimalMatchingGamePresenter presenter, ILogger<MainPage> mainPageLog) // log dependency injection
 	{
 		InitializeComponent();
 		_log = mainPageLog;
-		_presenter = new AnimalMatchingGamePresenter(this, presenterLog, gameLog);
+		_presenter = presenter;
+
+		_presenter.AttachView(this); // to avoid circular dependency, attach view after construction
+
 		_gameOver = false;
 		_tenthsOfASecondElapsed = 0;
 		_log.LogInformation("Hello from MAUI!");

@@ -7,24 +7,21 @@ public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePre
     private IAnimalMatchingGameUserInterface _ui;
     private IMatchingGame _matchingGame;
 
-    private readonly ILogger<AnimalMatchingGamePresenter> _log;
-
-    public AnimalMatchingGamePresenter(IAnimalMatchingGameUserInterface ui, 
-                                       ILogger<AnimalMatchingGamePresenter> log,
-                                       ILogger<Game> gameLog)
+    public AnimalMatchingGamePresenter()
     {
-        _ui = ui;
-        _matchingGame = new Game(this, gameLog);
-        _log = log;
-        _log.LogInformation("AnimalMatchingGamePresenter initialized");
+        
+        _matchingGame = new Game(this);
+    }
+
+    public void AttachView(IAnimalMatchingGameUserInterface view)
+    {
+        _ui = view; // Todo rename to _view
     }
 
     public void StartNewGameClicked()
     {
-        _log.LogInformation("Start New Game clicked");
         _ui.HidePlayAgainButton();
         _matchingGame.ResetGame();
-        _log.LogInformation("Game reset");
         _ui.SetupGameBoard(_matchingGame.FetchGameBoardAsListOfString());
         _ui.ShowGameBoard();
     }
@@ -53,7 +50,6 @@ public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePre
 
     public void GameOver()
     {
-        _log.LogInformation("Game over");
         _ui.GameOver();
         _ui.HideGameBoard();
         _ui.ShowPlayAgainButton();

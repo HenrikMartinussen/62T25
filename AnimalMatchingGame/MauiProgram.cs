@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace AnimalMatchingGame;
 
@@ -18,6 +19,14 @@ public static class MauiProgram
 #if DEBUG
 		builder.Logging.AddDebug();   // routes to Debug/Logcat/Console.app appropriately
 #endif
+
+		// Dependency injection registrations
+
+        // When someone asks for IAnimalMatchingGamePresenter, create an AnimalMatchingGamePresenter
+        builder.Services.AddTransient<IAnimalMatchingGamePresenter, AnimalMatchingGamePresenter>();
+
+        // Tell DI how to construct MainPage (it already knows ILogger<MainPage>)
+        builder.Services.AddTransient<MainPage>();
 
 		return builder.Build();
 	}
