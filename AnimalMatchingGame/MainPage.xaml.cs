@@ -1,5 +1,4 @@
 ﻿using System.Runtime.ConstrainedExecution;
-using AnimalMatchingGame.Extensions;
 using Microsoft.Extensions.Logging;
 
 namespace AnimalMatchingGame;

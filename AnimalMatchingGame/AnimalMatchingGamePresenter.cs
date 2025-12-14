@@ -1,12 +1,13 @@
 using Microsoft.Extensions.Logging;
+using AnimalMatchingGame.Core;
 
 namespace AnimalMatchingGame;
 
 public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePresenter
 {
-    private IAnimalMatchingGameUserInterface _ui;
-    private IMatchingGame _matchingGame;
-
+    private IAnimalMatchingGameUserInterface? _ui;
+    private readonly IMatchingGame _matchingGame;
+        
     public AnimalMatchingGamePresenter(IMatchingGame matchingGame)
     {
         
@@ -21,10 +22,10 @@ public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePre
 
     public void StartNewGameClicked()
     {
-        _ui.HidePlayAgainButton();
+        _ui?.HidePlayAgainButton();
         _matchingGame.ResetGame();
-        _ui.SetupGameBoard(_matchingGame.FetchGameBoardAsListOfString());
-        _ui.ShowGameBoard();
+        _ui?.SetupGameBoard(_matchingGame.FetchGameBoardAsListOfString());
+        _ui?.ShowGameBoard();
     }
 
     public void CellClicked(int index)
@@ -36,24 +37,24 @@ public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePre
     {
         if (_matchingGame.IsCellSelected(index))
         {
-            _ui.SelectCell(index);
+            _ui?.SelectCell(index);
         }
         else
         {
-            _ui.UnselectCell(index);
+            _ui?.UnselectCell(index);
         }
         
         if (_matchingGame.IsCellMatched(index))
         {
-            _ui.ClearCell(index);
+            _ui?.ClearCell(index);
         }
     }
 
     public void GameOver()
     {
-        _ui.GameOver();
-        _ui.HideGameBoard();
-        _ui.ShowPlayAgainButton();
+        _ui?.GameOver();
+        _ui?.HideGameBoard();
+        _ui?.ShowPlayAgainButton();
     }
 
 
