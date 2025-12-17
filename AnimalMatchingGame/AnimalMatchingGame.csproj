@@ -66,6 +66,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\AnimalMatchingGame.Core\AnimalMatchingGame.Core.csproj" />
+	  <ProjectReference Include="..\AnimalMatchingGame.Presenter\AnimalMatchingGame.Presenter.csproj" />
 	</ItemGroup>
 
 </Project>
