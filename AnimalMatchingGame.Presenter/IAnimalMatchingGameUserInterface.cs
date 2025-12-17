@@ -13,7 +13,6 @@ namespace AnimalMatchingGame.Presenter
 		void SelectCell(int index);
 		void UnselectCell(int index);
 		void UpdateTimeElapsedText(string text);
-
 		void GameOver();
 	}
 }

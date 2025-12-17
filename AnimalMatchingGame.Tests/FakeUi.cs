@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+//using System.Collections.Generic;
 using AnimalMatchingGame.Presenter;
 
 namespace AnimalMatchingGame.Tests;
@@ -19,7 +19,7 @@ public class FakeUi : IAnimalMatchingGameUserInterface
 
     public void SetupGameBoard(List<string> animalEmoji)
     {
-        // You can store this if you want to assert on it later.
+        // No-op for now
     }
 
     public void HideGameBoard()

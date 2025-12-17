@@ -1,6 +1,4 @@
-//using Microsoft.Extensions.Logging;
 using AnimalMatchingGame.Core;
-// using System.Collections.Generic;
 using System;
     
 namespace AnimalMatchingGame.Presenter
@@ -8,27 +6,26 @@ namespace AnimalMatchingGame.Presenter
 
     public class AnimalMatchingGamePresenter : IGameObserver, IAnimalMatchingGamePresenter
     {
-        private IAnimalMatchingGameUserInterface? _ui;
+        private IAnimalMatchingGameUserInterface? _view;
         private readonly IMatchingGame _matchingGame;
             
         public AnimalMatchingGamePresenter(IMatchingGame matchingGame)
         {
-            
             _matchingGame = matchingGame;
             _matchingGame.AttachObserver(this); // in order to avoid circular dependency, attach observer after construction
         }
 
         public void AttachView(IAnimalMatchingGameUserInterface view)
         {
-            _ui = view; // Todo rename to _view
+            _view = view;
         }
 
         public void StartNewGameClicked()
         {
-            _ui?.HidePlayAgainButton();
+            _view?.HidePlayAgainButton();
             _matchingGame.ResetGame();
-            _ui?.SetupGameBoard(_matchingGame.FetchGameBoardAsListOfString());
-            _ui?.ShowGameBoard();
+            _view?.SetupGameBoard(_matchingGame.FetchGameBoardAsListOfString());
+            _view?.ShowGameBoard();
         }
 
         public void CellClicked(int index)
@@ -40,27 +37,25 @@ namespace AnimalMatchingGame.Presenter
         {
             if (_matchingGame.IsCellSelected(index))
             {
-                _ui?.SelectCell(index);
+                _view?.SelectCell(index);
             }
             else
             {
-                _ui?.UnselectCell(index);
+                _view?.UnselectCell(index);
             }
             
             if (_matchingGame.IsCellMatched(index))
             {
-                _ui?.ClearCell(index);
+                _view?.ClearCell(index);
             }
         }
 
         public void GameOver()
         {
-            _ui?.GameOver();
-            _ui?.HideGameBoard();
-            _ui?.ShowPlayAgainButton();
+            _view?.GameOver();
+            _view?.HideGameBoard();
+            _view?.ShowPlayAgainButton();
         }
-
-
 
     }
 }

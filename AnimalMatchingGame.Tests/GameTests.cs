@@ -101,9 +101,11 @@ public class GameTests
         // pick two cells that DO match
         var (firstIndex, secondIndex) = FindTwoMatchingUnmatchedCells(game);
 
+        // sanity check in the test: the two indices are different
+        Assert.NotEqual(firstIndex, secondIndex);
         // sanity check in the test: these really are the same
         Assert.Equal(emojis[firstIndex], emojis[secondIndex]);
-
+        
         // act – simulate the two clicks
         game.CellClicked(firstIndex);
         game.CellClicked(secondIndex);

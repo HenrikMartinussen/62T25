@@ -1,4 +1,4 @@
-﻿using System.Runtime.ConstrainedExecution;
+﻿//using System.Runtime.ConstrainedExecution;
 using Microsoft.Extensions.Logging;
 using AnimalMatchingGame.Presenter;
 
